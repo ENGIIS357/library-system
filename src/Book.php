@@ -2,18 +2,18 @@
 namespace LibrarySystem;
 
 class Book {
-    // 🟢 الخصائص (Attributes)
+    //  الخصائص (Attributes)
     private string $title;
     private string $author;
-    private bool $isAvailable = true; // افتراضياً الكتاب متاح
+    private bool $isAvailable = true; 
 
-    // 🟢 الدالة البانية (Constructor) - تنشئ الكتاب بعنوان ومؤلف
+    //  الدالة البانية (Constructor) - تنشئ الكتاب بعنوان ومؤلف
     public function __construct(string $title, string $author) {
         $this->title = $title;
         $this->author = $author;
     }
 
-    // 🟢 دوال Getter (للحصول على بيانات الكتاب)
+    //  دوال Getter (للحصول على بيانات الكتاب)
     public function getTitle(): string {
         return $this->title;
     }
@@ -22,7 +22,7 @@ class Book {
         return $this->author;
     }
 
-    // 🟢 استعارة الكتاب
+    //  استعارة الكتاب
     public function borrow(): bool {
         if ($this->isAvailable) {
             $this->isAvailable = false;
@@ -31,12 +31,12 @@ class Book {
         return false; // الكتاب غير متاح
     }
 
-    // 🟢 إرجاع الكتاب
+    //  إرجاع الكتاب
     public function returnBook(): void {
         $this->isAvailable = true;
     }
 
-    // 🟢 التحقق من توفر الكتاب
+    //  التحقق من توفر الكتاب
     public function isAvailable(): bool {
         return $this->isAvailable;
     }
