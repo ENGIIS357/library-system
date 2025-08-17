@@ -77,9 +77,9 @@ $booksToShow = isset($_POST['search_book']) ? $searchResults : $library->getBook
                     <th>المؤلف</th>
                 </tr>
                 <?php
-                foreach ($booksToShow as $book) {
-                    echo "<tr><td>{$book->getTitle()}</td><td>{$book->getAuthor()}</td></tr>";
-                }
+      foreach ($booksToShow as $book) {
+     echo "<tr><td>{$book->getTitle()}</td><td>{$book->getAuthor()}</td></tr>";
+              }
                 ?>
             </table>
         </div>
