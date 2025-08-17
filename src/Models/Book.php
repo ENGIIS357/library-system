@@ -1,43 +1,45 @@
 <?php
-namespace LibrarySystem;
+namespace LibrarySystem\Models;
 
-class Book {
-    //  الخصائص (Attributes)
-    private string $title;
-    private string $author;
-    private bool $isAvailable = true; 
+use LibrarySystem\Core\App;
+use LibrarySystem\Traits\LoggingTrait;
+use LibrarySystem\Traits\SearchableTrait;
+use PDO;
 
-    //  الدالة البانية (Constructor) - تنشئ الكتاب بعنوان ومؤلف
-    public function __construct(string $title, string $author) {
-        $this->title = $title;
-        $this->author = $author;
+final class Book {
+    use LoggingTrait, SearchableTrait;
+
+    private PDO $db;
+    public function __construct() { $this->db = App::db(); }
+
+    public function all(): array {
+        return $this->db->query("SELECT * FROM books ORDER BY id DESC")->fetchAll();
     }
 
-    //  دوال Getter (للحصول على بيانات الكتاب)
-    public function getTitle(): string {
-        return $this->title;
+    public function find(int $id): ?array {
+        $stm = $this->db->prepare("SELECT * FROM books WHERE id=:id");
+        $stm->execute(['id'=>$id]);
+        $row = $stm->fetch();
+        return $row ?: null;
     }
 
-    public function getAuthor(): string {
-        return $this->author;
+    public function create(string $title, string $author, int $copies): int {
+        $stm = $this->db->prepare("INSERT INTO books (title,author,copies) VALUES (:title,:author,:copies)");
+        $stm->execute(['title'=>$title,'author'=>$author,'copies'=>$copies]);
+        $id = (int)$this->db->lastInsertId();
+        $this->log("Book created #$id: $title by $author ($copies copies)");
+        return $id;
     }
 
-    //  استعارة الكتاب
-    public function borrow(): bool {
-        if ($this->isAvailable) {
-            $this->isAvailable = false;
-            return true; // تمت الاستعارة بنجاح
-        }
-        return false; // الكتاب غير متاح
+    public function update(int $id, string $title, string $author, int $copies): void {
+        $stm = $this->db->prepare("UPDATE books SET title=:title, author=:author, copies=:copies WHERE id=:id");
+        $stm->execute(['title'=>$title,'author'=>$author,'copies'=>$copies,'id'=>$id]);
+        $this->log("Book updated #$id");
     }
 
-    //  إرجاع الكتاب
-    public function returnBook(): void {
-        $this->isAvailable = true;
-    }
-
-    //  التحقق من توفر الكتاب
-    public function isAvailable(): bool {
-        return $this->isAvailable;
+    public function delete(int $id): void {
+        $stm = $this->db->prepare("DELETE FROM books WHERE id=:id");
+        $stm->execute(['id'=>$id]);
+        $this->log("Book deleted #$id");
     }
 }

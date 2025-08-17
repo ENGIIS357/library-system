@@ -1,8 +1,13 @@
 <?php
-namespace LibrarySystem;
+namespace LibrarySystem\Notifications;
 
-class EmailNotification implements NotificationInterface {
-    public function send(string $message, string $recipient): void {
-        echo "✉️ تم إرسال بريد إلى $recipient: $message<br>";
+// or SmsNotifier
+$notifier = new EmailNotifier();
+$notifier->send("تمت الاستعارة بنجاح. راجع تاريخ الاستحقاق.");
+
+final class EmailNotifier implements Notifier {
+    public function send(string $message): void {
+        // مكان التكامل الفعلي بالبريد
+        echo "📧 ".htmlspecialchars($message);
     }
 }
